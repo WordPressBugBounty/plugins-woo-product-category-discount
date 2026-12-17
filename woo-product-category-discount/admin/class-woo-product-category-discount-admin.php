@@ -87,11 +87,21 @@ class WPCD_Category_Discount_Admin {
 			}, $taxonomies);
 			$taxonomy_list = array_values($taxonomies);
 			
+			$raw_discount_id = is_scalar( $_GET['id'] ) ? (string) wp_unslash( $_GET['id'] ) : '';
+			$discount_id = '';
+			if ( $raw_discount_id === 'new' ) {
+				$discount_id = 'new';
+			} elseif ( ctype_digit( $raw_discount_id ) && absint( $raw_discount_id ) > 0 ) {
+				$discount_id = absint( $raw_discount_id );
+			} else {
+				wp_die( esc_html__( 'Invalid discount ID.', 'woo-product-category-discount' ), '', array( 'response' => 400 ) );
+			}
+
 			wp_localize_script('wpcd-react-app', 'wpcd_data', [
 				'api_url'     => esc_url_raw(rest_url('wpcd/v1/')),
 				'nonce'   	  => wp_create_nonce('wp_rest'),
 				'redirect_url'=> admin_url( "admin.php?page=" . self::$menu_slug),
-				'discount_id' => sanitize_text_field( $_GET['id'] ),
+				'discount_id' => $discount_id,
 				'taxonomies'  => $taxonomy_list,
 				'i18n'        => [
 					'discount_type' 				=> __('Discount Type','woo-product-category-discount'), 
@@ -119,7 +129,7 @@ class WPCD_Category_Discount_Admin {
 					'add_condition' 				=> __('+ Add Condition', 'woo-product-category-discount'),
 					'select_schedule' 			  	=> __('Select Schedule', 'woo-product-category-discount'),
 					'estimated_affected_products'	=> __('Estimated Affected Products: ', 'woo-product-category-discount'),
-					'schedule_discount' 		  	=> $_GET['id'] == 'new' ? __('Schedule Discount', 'woo-product-category-discount') : __('Update Discount', 'woo-product-category-discount'),
+					'schedule_discount' 			=> $discount_id === 'new' ? __('Schedule Discount', 'woo-product-category-discount') : __('Update Discount', 'woo-product-category-discount'),
 					'start_date'					=> __('Start Date', 'woo-product-category-discount'),
 					'end_date'						=> __('End Date', 'woo-product-category-discount'),
 					'schedule_notice'				=> __('Note: Discounts take effect at 00:00 on the start date and end at 23:59 on the end date, based on server time. If no schedule is set, the discount will be applied immediately.', 'woo-product-category-discount'),
@@ -165,11 +175,21 @@ class WPCD_Category_Discount_Admin {
 		}
 
 		if( isset( $_GET['page'], $_GET['id'], $_GET['action'] ) && $_GET['page'] == self::$menu_slug && $_GET['action'] == 'view-progress' ) {
+
+			$discount_id = 0;
+			if ( is_scalar( $_GET['id'] ) ) {
+				$raw_discount_id = wp_unslash( $_GET['id'] );
+
+				if ( ctype_digit( (string) $raw_discount_id ) ) {
+					$discount_id = absint( $raw_discount_id );
+				}
+			}
+
 			wp_enqueue_script( 'wpcd-discount-progress', plugin_dir_url( __FILE__ ) . 'components/discount-progress/build/bundle.js', array(), $this->version, true );
 			wp_localize_script( 'wpcd-discount-progress', 'wpcd_data', [
 				'api_url'     		=> esc_url_raw(rest_url('wpcd/v1/')),
 				'nonce'   	  		=> wp_create_nonce('wp_rest'),
-				'discount_id' 		=> sanitize_text_field( $_GET['id'] ),
+				'discount_id' => $discount_id,
 				'discount_list_url' => admin_url( 'admin.php?page=woo-product-category-discount' ),
 				'i18n'		  		=> [
 					'discount_progress_loading_message' => __('Discount progress is loading...', 'woo-product-category-discount'),

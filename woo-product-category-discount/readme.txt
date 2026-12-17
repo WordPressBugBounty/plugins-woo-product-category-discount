@@ -71,169 +71,171 @@ define( 'WPCD_REMOVE_TABLES', true );
 
 == Changelog ==
 
+= 5.20 =
+* Security: Fixed a Cross-Site Request Forgery (CSRF) vulnerability by validating discount IDs before passing them to React scripts and safely encoding them in REST API request URLs.
+
 = 5.19 =
-Fixed a potential SQL injection vulnerability in the discount list table's 'orderby' parameter.
+* Security: Fixed a potential SQL injection vulnerability in the discount list table's 'orderby' parameter.
 
 = 5.18 =
-* Fixed to allow Discount schedules to be set to today’s date.
+* Fixed an issue preventing Discount schedules from being set to today's date.
 
 = 5.17 =
-* Added compatibility for the "Simple Discount Badge for Woocommerce" premium addon
+* Added compatibility with the "Simple Discount Badge for WooCommerce" premium addon.
 
 = 5.16 =
-* Fixed an alter table query fail.
-* Resolved discount percentage going out of bound
-* Resolved the error of frontend when no cart based discount active.
+* Fixed an ALTER TABLE query failure.
+* Fixed discount percentages exceeding the allowed range.
+* Fixed frontend errors when no cart-based discount is active.
 
 = 5.15 =
-* Fixed an installation query run.
+* Fixed an installation query execution issue.
 
 = 5.14 =
-* Updated activation create table query. Sometimes resulting in issue while creating new rule.
+* Updated the activation table creation query to resolve issues when creating new rules.
 
 = 5.13 =
+* Added a UI indicator for automatic discount status updates when using cron-based discounts.
 * Updated the note for discount time.
-* Added UI of discount status updates automatically when using the cron based discounts.
-* Scheduled the discount instead of processing via AJAX when scheduled discount is inactivated.
+* Updated scheduled discount handling to use scheduling instead of AJAX when a scheduled discount is deactivated.
 
 = 5.12 =
-* Resolved the issue of product search not working properly in admin area for free product giweaways.
+* Fixed an issue with product search not working properly in the admin area for free product giveaways.
 
 = 5.11 =
-* Resolved the issue of empty screen on chrome when the translation is on.
 * Added the process termination option.
-* Resolved the issue of empty screen when plain permalink is used.
+* Fixed an issue causing a blank screen in Chrome when translations are enabled.
+* Fixed an issue causing a blank screen when plain permalinks are used.
 
 = 5.10 =
-* Fixed the issue of adding table columns were failing for some users.
+* Fixed an issue preventing table columns from being added for some users.
 
-= 5.9 = 
-* Resolved the table deletion error while uninstalling.
+= 5.9 =
+* Fixed a table deletion error during uninstall.
 
 = 5.8 =
-* Added notice when cron is not active on the site.
-* Added active/deactive toggle on discount listing.
-* Shows the taxonomy details and last activity on listing page.
-* Deletion is not allowed when the discount is active.
-* Added the option to process the discount via ajax instead of crons.
+* Added a notice when cron is not active on the site.
+* Added an active/deactive toggle to the discount listing.
+* Added an option to process discounts via AJAX instead of cron.
+* Updated the listing page to display taxonomy details and last activity.
+* Updated discount deletion behavior to prevent deletion while a discount is active.
 
 = 5.7 =
-* Resolved the issue of blank page on settings.
-* Added version requirement of wordpress.
+* Added a WordPress version requirement.
+* Fixed a blank page issue on the settings page.
 
 = 5.6 =
-* Changed the text domain for translations.
-* Added settings links on plugins page.
-* Removed the manual translation loading.
-* Resolved the fatal error throwing when price was not set.
+* Added settings links to the plugins page.
+* Updated the text domain for translations.
+* Updated translation loading to remove manual loading.
+* Fixed a fatal error that occurred when no price was set.
 
-= 5.5 = 
-* Resolved the issue of discount scheduler was not removed when discount was created in past versions.
-* Added QuanticEdge main menu and made the plugin part of the same.
+= 5.5 =
+* Added the QuanticEdge main menu and integrated the plugin into it.
+* Fixed an issue where the discount scheduler was not removed for discounts created in previous versions.
 
 = 5.4 =
-* Added the highest applicable discount to product.
-* Automatically applies any other discount that is eligible for product.
-* Disable editing and deleting while discount is in progress.
-* Automatically adds the discount when the new product is created.
-* Resolved the discount remove bug.
+* Added the highest applicable discount to products.
+* Added automatic application of other eligible discounts to products.
+* Updated discount management to prevent editing and deletion while a discount is in progress.
+* Fixed a discount removal issue.
 
 = 5.3 =
-* Added check before deleting database tables.
-* Added WPML compatibility
-* Resolved the quantity based discount issue.
-* Added check for plugin table creation if not created while activation.
-* Calculated discount using regular price instead of already discounted price.
+* Added a check before deleting database tables.
+* Added WPML compatibility.
+* Added a check to create plugin tables if they were not created during activation.
+* Updated discount calculation to use the regular price instead of an already discounted price.
+* Fixed a quantity-based discount issue.
 
 = 5.2 =
-* Fix for file name
+* Fixed a filename issue.
 
 = 5.1 =
-* Updated menu name
+* Updated the menu name.
 
 = 5.0 =
-* Major release with advanced features
+* Added advanced features in a major release.
 
 = 4.14 =
-* Allowed shop manager access to discount page
+* Added Shop Manager access to the discount page.
 
 = 4.13 =
-* Added capability check for AJAX
+* Added capability checks for AJAX requests.
 
 = 4.12 =
-* Added capability check
+* Added capability checks.
 
 = 4.11 =
-* Nonce verification for admin
+* Added nonce verification for admin requests.
 
 = 4.10 =
-* Fix for a fatal error for some variations.
+* Fixed a fatal error affecting some product variations.
 
 = 4.7 =
-* Fix for rare scenario while removing discount. It added regular price as sale price.
+* Fixed an issue where the regular price was set as the sale price when removing a discount in certain scenarios.
 
 = 4.6 =
-* Fix for floatval
+* Fixed floatval handling.
 
 = 4.5 =
-* Fix for standards
+* Updated the code to meet coding standards.
 
 = 4.4 =
-* Fixed for header already sent warning
+* Fixed a "headers already sent" warning.
 
 = 4.3 =
-* Fixed for a warning
+* Fixed a warning.
 
 = 4.2 =
-* Fixed conflict with woocommerce sku fields
+* Fixed a conflict with WooCommerce SKU fields.
 
 = 4.1 =
-* Fixed error for first time users
+* Fixed an error affecting first-time users.
 
 = 4.0 =
-* Disabled all discount amount & type editing when sale is ongoing
-* Fixed a query which could cause sometimes not applying discounts
+* Updated discount editing behavior to disable discount amount and type editing while a sale is ongoing.
+* Fixed a query that could sometimes prevent discounts from being applied.
 
 = 3.3 =
-* Remove product discount completely for previously discounted items on sale when discount is turned off using plugin
+* Fixed an issue where product discounts were not completely removed from previously discounted items when a discount was turned off using the plugin.
 
 = 3.2 =
-* Fixed links
+* Fixed link issues.
 
 = 3.1 =
-* WP 5.4 compatibility tested
-* Woocommerce 4.1 Compatible
+* Added compatibility with WordPress 5.4.
+* Added compatibility with WooCommerce 4.1.
 
 = 3.0 =
-* Feature : Allow category % discount
+* Added category-based percentage discounts.
 
 = 2.8 =
-* Version release of 3.3 for Pro version.
+* Updated the Pro version to version 3.3.
 
 = 2.7 =
-* Woocommerce 3.4 compatible.
+* Added compatibility with WooCommerce 3.4.
 
 = 2.6 =
-* Added thank you note.
+* Added a thank-you note.
 
 = 2.5 =
-* Fix for handling empty instances of product from database which may brake process
+* Fixed an issue with empty product instances retrieved from the database that could interrupt processing.
 
 = 2.4 =
-* Added condition for more consistency
+* Added a condition to improve consistency.
 
 = 2.3 =
-* Added support for woocommerce 3.x
+* Added support for WooCommerce 3.x.
 
 = 2.2 =
-* This is a minor update with fixes to update discounts.
+* Fixed issues with updating discounts.
 
-= 2.1 = 
-* Removed button based "Save" functionality. Discounts will be updated for each category as soon as user updates it.
-* Ajax based discount application for best performance and larger systems.
+= 2.1 =
+* Added AJAX-based discount application for improved performance with larger systems.
+* Updated discount saving to remove the button-based "Save" functionality. Discounts are now updated for each category as soon as it is updated.
 
 = 1.1 =
-* Fix for multiple categories can be assigned to one product while applying discount. The maximum amount of discount will be applied to the product.
+* Fixed discount application for products assigned to multiple categories. The highest applicable discount is applied to the product.
 
 = 1.0 =
 * Initial release of plugin.
